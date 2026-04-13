@@ -10,6 +10,8 @@
 
 ## 功能
 
+- PowerShell 负责驱动 PPT/WPS 放映、逐步推进动画、截图
+- Python 负责把截图合并为 PDF
 - 按放映顺序逐页处理 PPT
 - 无动画页导出 1 张完整截图
 - 有动画页按每次点击后的结束状态各导出 1 张截图
@@ -26,6 +28,17 @@
 - 本机安装以下任一演示软件，并支持 `PowerPoint.Application` COM 自动化
   - Microsoft PowerPoint
   - WPS 演示
+
+## 项目结构
+
+```text
+ppt-animation-state-exporter/
+  export_ppt_animation_states.ps1   # 主入口，控制放映、截图、生成清单
+  images_to_pdf.py                  # Python 辅助脚本，把 PNG 合并成 PDF
+  requirements.txt                  # Python 依赖
+  README.md
+  TESTED_ENVIRONMENT.md
+```
 
 ## 本机验证环境
 
@@ -46,6 +59,33 @@
 ```powershell
 pip install Pillow
 ```
+
+如果你电脑上还没有演示软件，需要先安装以下任一项：
+
+- Microsoft PowerPoint
+- WPS 演示
+
+它们必须能在本机通过 `PowerPoint.Application` COM 被调用，否则脚本无法控制放映。
+
+## 安装与检查
+
+建议按这个顺序检查环境：
+
+1. 安装 PowerPoint 或 WPS 演示
+2. 安装 Python 3
+3. 安装 Python 依赖
+
+```powershell
+pip install -r requirements.txt
+```
+
+4. 确认命令可用
+
+```powershell
+python --version
+```
+
+5. 在 PowerShell 中运行脚本
 
 ## 用法
 
@@ -104,14 +144,21 @@ demo_animation_steps_20260413_110914/
 - 多显示器环境下，脚本会抓取当前放映所在显示器的完整像素区域。
 - 某些复杂动画可能在不同软件里渲染略有差异，这是 PowerPoint / WPS 本身的差异，不是脚本逻辑问题。
 
-## 发布建议
+## 推送到 GitHub
 
-建议把这个仓库发布到 GitHub，并在 Release 里附上：
+创建空仓库后，正常推送流程就是：
 
-- `export_ppt_animation_states.ps1`
-- `README.md`
-- 一个简短演示 GIF 或截图
-- 一份示例 `manifest.csv`
+```powershell
+git remote add origin https://github.com/<your-account>/ppt-animation-state-exporter.git
+git push -u origin main
+```
+
+如果已经存在 `origin`，先改地址：
+
+```powershell
+git remote set-url origin https://github.com/<your-account>/ppt-animation-state-exporter.git
+git push -u origin main
+```
 
 ## License
 
