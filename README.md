@@ -144,22 +144,6 @@ demo_animation_steps_20260413_110914/
 - 多显示器环境下，脚本会抓取当前放映所在显示器的完整像素区域。
 - 某些复杂动画可能在不同软件里渲染略有差异，这是 PowerPoint / WPS 本身的差异，不是脚本逻辑问题。
 
-## 推送到 GitHub
-
-创建空仓库后，正常推送流程就是：
-
-```powershell
-git remote add origin https://github.com/<your-account>/ppt-animation-state-exporter.git
-git push -u origin main
-```
-
-如果已经存在 `origin`，先改地址：
-
-```powershell
-git remote set-url origin https://github.com/<your-account>/ppt-animation-state-exporter.git
-git push -u origin main
-```
-
 ## License
 
 MIT
